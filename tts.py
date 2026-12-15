@@ -4,7 +4,12 @@ from TTS.api import TTS
 tts = TTS("tts_models/multilingual/multi-dataset/xtts_v2").to("cpu")
 SPEAKER = "suara_acuan.wav"
 
-for file in sorted(glob.glob("bab*.txt")):
+files = sorted(glob.glob("bab*.txt"))
+if not files:
+    print("Tidak ada bab*.txt di folder ini. Isi folder:", os.listdir("."))
+    raise SystemExit(1)
+
+for file in files:
     nama = file.replace(".txt", "")
     wav = nama + ".wav"
     if os.path.exists(wav):
