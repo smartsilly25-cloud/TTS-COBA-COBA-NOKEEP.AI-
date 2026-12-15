@@ -32,3 +32,4 @@ jobs:
         with:
           name: audio-bab
           path: "*.wav"
+          if-no-files-found: error
