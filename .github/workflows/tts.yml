@@ -20,7 +20,7 @@ jobs:
       - name: Install
         run: |
           pip install "torch==2.5.1" "torchaudio==2.5.1"
-          pip install TTS soundfile
+          pip install "TTS==0.22.0" soundfile
           pip install "transformers==4.44.2"
       - name: Generate
         env:
