@@ -1,0 +1,29 @@
+name: TTS Indonesia
+
+on:
+  push:
+    paths:
+      - "bab*.txt"
+  workflow_dispatch:
+
+jobs:
+  tts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install
+        run: pip install -r requirements.txt
+
+      - name: Generate
+        run: python tts.py
+
+      - name: Upload hasil
+        uses: actions/upload-artifact@v4
+        with:
+          name: audio-bab
+          path: "*.wav"
