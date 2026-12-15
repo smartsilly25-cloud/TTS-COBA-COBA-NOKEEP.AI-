@@ -1,26 +1,27 @@
-import glob, os
-from TTS.api import TTS
+import os, glob, sys
+from TTS.api import Tts
 
-tts = TTS("tts_models/multilingual/multi-dataset/xtts_v2").to("cpu")
 SPEAKER = "suara_acuan.wav"
+
+tts = Tts("tts_models/multilingual/multi-dataset/xtts_v2")
 
 files = sorted(glob.glob("bab*.txt"))
 if not files:
-    print("Tidak ada bab*.txt di folder ini. Isi folder:", os.listdir("."))
-    raise SystemExit(1)
+    print("Tidak ada file bab*.txt di repo.")
+    sys.exit(1)
 
-for file in files:
-    nama = file.replace(".txt", "")
-    wav = nama + ".wav"
-    if os.path.exists(wav):
-        print(f"Lewati {nama} (sudah ada)")
+for f in files:
+    out = f.replace(".txt", ".wav")
+    if os.path.exists(out):
+        print("Lewati", out, "(sudah ada)")
         continue
-    teks = open(file, encoding="utf-8").read().strip()
-    print(f"Membuat {wav}...")
-    kwargs = dict(text=teks, language="id", file_path=wav)
+    with open(f, encoding="utf-8") as fh:
+        teks = fh.read()
+    print("Membuat", out, "...")
+    kwargs = dict(text=teks, language="id")
     if os.path.exists(SPEAKER):
         kwargs["speaker_wav"] = SPEAKER
-    tts.tts_to_file(**kwargs)
-    print(f"Selesai: {wav}")
-
-print("Semua bab selesai.")
+    else:
+        kwargs["speaker"] = "Claribel Dervla"
+    tts.tts_to_file(**kwargs, file_path=out)
+    print("Selesai:", out)
