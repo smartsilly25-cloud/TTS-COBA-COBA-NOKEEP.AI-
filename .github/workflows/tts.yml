@@ -1,32 +1,32 @@
 name: TTS Indonesia
-
 on:
   push:
     paths:
       - "bab*.txt"
   workflow_dispatch:
-
 jobs:
   tts:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-
+          cache: pip
+      - name: Cache model
+        uses: actions/cache@v4
+        with:
+          path: ~/.local/share/tts
+          key: xtts-v2-model
       - name: Install
         run: |
           pip install "torch==2.5.1" "torchaudio==2.5.1"
           pip install TTS soundfile
           pip install "transformers==4.44.2"
-
       - name: Generate
         env:
           COQUI_TOS_AGREED: 1
         run: python tts.py
-
       - name: Upload hasil
         uses: actions/upload-artifact@v4
         with:
