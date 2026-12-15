@@ -20,6 +20,8 @@ jobs:
         run: pip install TTS soundfile
 
       - name: Generate
+        env:
+          COQUI_TOS_AGREED: 1
         run: python tts.py
 
       - name: Upload hasil
