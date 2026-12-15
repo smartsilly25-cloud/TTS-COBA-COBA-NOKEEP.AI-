@@ -17,7 +17,9 @@ jobs:
           python-version: "3.11"
 
       - name: Install
-        run: pip install TTS soundfile
+        run: |
+          pip install TTS soundfile
+          pip install "transformers==4.44.2"
 
       - name: Generate
         env:
